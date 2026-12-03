@@ -24,6 +24,8 @@ abstract class BaseSavableEntityBuilder extends BaseBuilder implements MethodsMo
   indexes: Array<Index> = []
   protected type = 'catalog'
   titleField: ScalarFieldBuilder | IdFieldBuilder
+  private titleAssignedBy?: 'isTitleField' | 'setTitleFieldByName'
+  private localizedTitleFields?: Record<string, string>
   deletable = false
   editable = true
   singleKey = true
@@ -67,9 +69,7 @@ abstract class BaseSavableEntityBuilder extends BaseBuilder implements MethodsMo
     this.id = new IdFieldBuilder('id', defaultLanguage)
       .setTitle('Id', 'en')
       .setTitle('Ид', 'ru')
-    this.titleField = new IdFieldBuilder('id', defaultLanguage)
-
-    this.setTitleFieldByName(this.getKey().name)
+    this.titleField = this.id
 
     this.addPage(`${name}.all`, `/${name}`, `${camelPlural(this.type)}.${this.name}.title.plural`).addRequiredPermission(`${name}.all`);
     this.addPage(`${name}.create`, `/${name}/create`, `${camelPlural(this.type)}.${this.name}.title.singular`).addRequiredPermission(`${name}.create`);
@@ -225,9 +225,9 @@ abstract class BaseSavableEntityBuilder extends BaseBuilder implements MethodsMo
     this.fields.push(field)
 
     if (isTitleField) {
-      this.setTitleFieldByName(name)
+      this.markAsTitleField(name)
     }
-    
+
     this.addLabel(`${camelPlural(this.type)}.${this.name}.fields.${name}`);
 
     return field
@@ -364,20 +364,87 @@ abstract class BaseSavableEntityBuilder extends BaseBuilder implements MethodsMo
     return field
   }
 
-  setTitleFieldByName(titleField: string) {
-    const field = this.getFileds().find((f) => f.name === titleField) as
-      | ScalarFieldBuilder
-      | IdFieldBuilder
-      | undefined
+  /**
+   * Sets the record title (what the UI shows for a record in references,
+   * autocompletes, breadcrumbs).
+   *
+   * - `setTitleFieldByName('title')` — one field for every language.
+   * - `setTitleFieldByName({ru: 'titleRu', en: 'titleEn'})` — a field per language.
+   *   Keys must match the project's languages exactly (checked on system build);
+   *   the default-language field becomes the default title.
+   *
+   * Only one title assignment per entity: either `isTitleField: true` on one
+   * field, or a single `setTitleFieldByName` call.
+   */
+  setTitleFieldByName(titleField: string | Record<string, string>) {
+    this.assertTitleNotAssigned(
+      typeof titleField === 'string' ? titleField : JSON.stringify(titleField),
+      'setTitleFieldByName'
+    )
+
+    if (typeof titleField === 'string') {
+      this.titleField = this.getTitleCandidate(titleField)
+    } else {
+      const entries = Object.entries(titleField)
+      if (entries.length === 0) {
+        throw new Error(
+          `setTitleFieldByName: the language map is empty. Entity ${this.name}`
+        )
+      }
+      const fields = entries.map(([, fieldName]) => this.getTitleCandidate(fieldName))
+
+      this.localizedTitleFields = {...titleField}
+      this.titleField = this.getTitleCandidate(titleField[this.defaultLanguage] ?? fields[0].name)
+    }
+
+    this.titleAssignedBy = 'setTitleFieldByName'
+
+    return this
+  }
+
+  getLocalizedTitleFields(): Record<string, string> | undefined {
+    return this.localizedTitleFields ? {...this.localizedTitleFields} : undefined
+  }
+
+  protected markAsTitleField(name: string) {
+    this.assertTitleNotAssigned(name, 'isTitleField')
+    this.titleField = this.getTitleCandidate(name)
+    this.titleAssignedBy = 'isTitleField'
+  }
+
+  private assertTitleNotAssigned(
+    target: string,
+    by: 'isTitleField' | 'setTitleFieldByName'
+  ) {
+    if (!this.titleAssignedBy) {
+      return
+    }
+
+    const previous = this.titleAssignedBy === 'isTitleField'
+      ? `isTitleField on "${this.titleField.name}"`
+      : `setTitleFieldByName(${this.localizedTitleFields ? JSON.stringify(this.localizedTitleFields) : `"${this.titleField.name}"`})`
+
+    throw new Error(
+      `The title is already set by ${previous}; ${by} for ${target} is not allowed. ` +
+        `Use either isTitleField on one field or a single setTitleFieldByName call. Entity ${this.name}`
+    )
+  }
+
+  private getTitleCandidate(name: string): ScalarFieldBuilder | IdFieldBuilder {
+    const field = this.getFileds().find((f) => f.name === name)
     if (!field) {
       throw new Error(
-        `There is no field with name "${titleField}", you can not set it as a title field. Entity ${this.name}`
+        `There is no field with name "${name}", you can not set it as a title field. Entity ${this.name}`
       )
     }
 
-    this.titleField = field
+    if (field instanceof ScalarFieldBuilder || field instanceof IdFieldBuilder) {
+      return field
+    }
 
-    return this
+    throw new Error(
+      `Field "${name}" is a link, it can not be a title field: the UI would show the linked record's id. Entity ${this.name}`
+    )
   }
 
   setSort(field: string, order: 'ASC' | 'DESC' = 'DESC') {
@@ -604,6 +671,7 @@ abstract class BaseSavableEntityBuilder extends BaseBuilder implements MethodsMo
       title: this.title,
       singleKey: this.singleKey,
       titleField: this.titleField.name,
+      ...(this.localizedTitleFields ? {titleFields: {...this.localizedTitleFields}} : {}),
       keyField: this.getKey().name,
       fields: this.getFileds().map((field) => field.build()),
       uniqueConstraints: this.getUniqueConstraints(),

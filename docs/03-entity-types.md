@@ -281,10 +281,61 @@ Default type is `int` (autoincrement).
 
 ### Title field {#title-field}
 
-#### `setTitleFieldByName(fieldName: string): this`
+The title is what the UI shows for a record wherever another record points to it:
+`ReferenceField`, the options of `ReferenceInput`/`AutocompleteInput`, breadcrumbs. It
+becomes `recordRepresentation` on the generated `<Resource>`. Default is `id`.
 
-Sets which field is shown as the record's display name in dropdowns and relation fields.
-Default is `id`. Usually set to a `name` or `title` scalar field.
+There are exactly two ways to set it, and **only one title assignment per entity** is
+allowed — a second one throws, whatever the order:
+
+| Way | Sets |
+|-----|------|
+| `addField(name, title, {isTitleField: true})` (also `addDimension`/`addResource` on registries) | one field for every language |
+| `setTitleFieldByName(fieldName: string)` | one field for every language |
+| `setTitleFieldByName({ru: 'titleRu', en: 'titleEn'})` | a field per language |
+
+Only scalar fields (or `id`) can be a title. A link field throws: the UI would show the
+linked record's id, not its title.
+
+#### `setTitleFieldByName(fieldName: string | Record<string, string>): this`
+
+```ts
+statuses.addField('title', undefined, {isTitleField: true}).setType('string')
+// or
+statuses.setTitleFieldByName('title')
+```
+
+**Per-language titles.** When record titles are stored in a column per language, pass a
+language → field map:
+
+```ts
+hdStatuses.addField('titleRu').setType('string').setRequired()
+hdStatuses.addField('titleEn').setType('string')
+hdStatuses.setTitleFieldByName({ru: 'titleRu', en: 'titleEn'})
+```
+
+- Keys must be **exactly** the system languages (`system.languages`) — checked on
+  system build. Adding a language with `addLanguage` therefore requires adding it to
+  every map; changing the default language requires nothing.
+- Every mapped field must be a `string` scalar.
+- The default-language field is the default title (`titleField` in the built meta); the
+  map is exposed as `titleFields`.
+- The UI shows the field of the current locale and falls back to the default-language
+  field when the record's value is empty. The generated `<Resource>` gets
+  `recordRepresentation={localizedRepresentation({en: 'titleEn', ru: 'titleRu'}, 'titleRu')}`;
+  the helper lives in the generated `src/utils/localizedRepresentation.ts`.
+
+Call it after the fields are added — it throws for unknown fields.
+
+**Anti-pattern — localizing titles in custom components:**
+
+```tsx
+// WRONG: hardcodes the column and ignores titleField; breaks when the column is renamed
+<Chip label={record.titleRu} />
+```
+
+**Correct:** declare the map in the meta and read the title through react-admin —
+`useGetRecordRepresentation(resource)(record)` — so generated and custom UI agree.
 
 ---
 

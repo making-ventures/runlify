@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file. See [standa
 
 > **Note (2026-10-05):** entries from 0.0.733 through 0.0.799 below were reconstructed after the fact from `git log` — `standard-version`'s `release` script (and this file) stopped being run for a long stretch while the project also migrated from GitLab to GitHub (`making-ventures/runlify`), so no automatic entries exist for that period. Versions 0.0.733–0.0.756 have no reconstructable dedicated commit on `main` at all (likely published from a branch that was never merged back with its bump commit) and are omitted rather than guessed. From here on, run `pnpm release` after merging a feature so this file stays current.
 
+### Unreleased
+
+* feat: per-language record titles. `setTitleFieldByName({ru: 'titleRu', en: 'titleEn'})` maps each system language to a title field; the generated `recordRepresentation` (via the new generated `src/utils/localizedRepresentation.ts`, path category `ui.localizedRepresentationUtils`) picks the field of the current locale (falls back to the default-language field when the value is empty). Keys must equal the system languages exactly, fields must be string scalars — checked on system build. The built entity gets an optional `titleFields`; `titleField` stays the default-language field, so existing generators and metas are unaffected.
+* **breaking for metas:** only one title assignment per entity — a second `isTitleField: true` (on `addField`/`addDimension`/`addResource`) or `setTitleFieldByName` call, or mixing the two, now throws instead of silently overriding. A link field can no longer be set as the title (it rendered the linked id).
+
 ### [0.0.801](https://github.com/making-ventures/runlify/compare/88a77e8...HEAD) (2026-11-06)
 
 * fix(ui): MUI 9 support in generated templates. `AppBar` uses `sx={{flex: 1}}` instead of the removed `Box` system prop `flex`, and `MetaPage` uses `Box` `sx` instead of `makeStyles` (no more `shared/mui-styles-adapter` import). Works with MUI 5–9.

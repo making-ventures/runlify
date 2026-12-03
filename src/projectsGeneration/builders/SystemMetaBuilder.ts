@@ -11,6 +11,7 @@ import {
   Command,
   ConfigValue,
   ConfigVar,
+  BaseSavableEntity,
   ConfigVarScope,
   DataBaseMeta,
   DeployEnvironment,
@@ -51,6 +52,7 @@ import AdditionalServiceBuilder from './AdditionalServiceBuilder'
 import BaseModelBuilder from './mehods/BaseModelBuilder'
 import MethodBuilder, { MethodsModelsHolder} from './mehods/MethodBuilder'
 import {GenerationPathsBuilder} from './GenerationPathsBuilder'
+import {resolveLocalizedTitleFields} from './localizedTitleFields'
 
 export const defaultConfigVar: Omit<ConfigVar, 'name' | 'type'> = {
   needFor: '',
@@ -1098,13 +1100,16 @@ class SystemMetaBuilder implements MethodsModelsHolder {
         entries
       ) as T[]
 
-    const catalogsBuilt = sortByName(this.catalogs).map((el) => el.entity.build())
-    const documentsBuilt = sortByName(this.documents).map((el) => el.entity.build())
+    const withTitles = <T extends BaseSavableEntity>(entity: T) =>
+      resolveLocalizedTitleFields(entity, this.languages, this.defaultLanguage)
+
+    const catalogsBuilt = sortByName(this.catalogs).map((el) => withTitles(el.entity.build()))
+    const documentsBuilt = sortByName(this.documents).map((el) => withTitles(el.entity.build()))
     const infoRegistriesBuilt = sortByName(this.infoRegistries).map((el) =>
-      el.entity.build()
+      withTitles(el.entity.build())
     )
     const sumRegistriesBuilt = sortByName(this.sumRegistries).map((el) =>
-      el.entity.build()
+      withTitles(el.entity.build())
     )
 
     const savableEntities: Entity[] = [

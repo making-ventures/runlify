@@ -83,6 +83,7 @@ export const GenerationPathCategory = {
   UiPermissionPage: 'ui.permissionPage',
   UiNotFoundPage: 'ui.notFoundPage',
   UiPermissionsUtils: 'ui.permissionsUtils',
+  UiLocalizedRepresentationUtils: 'ui.localizedRepresentationUtils',
   // —— additional services ——
   BackAdditionalServiceTypes: 'back.additionalService.types',
   BackAdditionalServiceGraphTypeDefs: 'back.additionalService.graph.typeDefs',
@@ -485,6 +486,11 @@ export const DEFAULT_GENERATION_PATHS = {
   [GenerationPathCategory.UiPermissionsUtils]: {
     root: 'ui',
     defaultTemplate: 'src/utils/permissions.ts',
+    params: [],
+  },
+  [GenerationPathCategory.UiLocalizedRepresentationUtils]: {
+    root: 'ui',
+    defaultTemplate: 'src/utils/localizedRepresentation.ts',
     params: [],
   },
   [GenerationPathCategory.BackAdditionalServiceTypes]: {
