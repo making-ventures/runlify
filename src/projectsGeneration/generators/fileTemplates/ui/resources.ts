@@ -4,12 +4,13 @@ import {ProjectWideGenerationArgs} from "../../../args";
 import {Entity, Field, LinkField} from "../../../builders/buildedTypes";
 import {BootstrapEntityOptions} from "../../../../types";
 
-const imports = `import * as React from 'react';
+const getImports = (localized: boolean) => `import * as React from 'react';
 import {Resource} from 'react-admin';
 import {Translate} from 'shared/type';
 import Loadable from '../shared/Loadable';
 import {withPermission} from '../utils/permissions';
-import NotFoundPage from './NotFoundPage';`
+import NotFoundPage from './NotFoundPage';${localized ? `
+import {localizedRepresentation} from '../utils/localizedRepresentation';` : ''}`
 
 function uiResources(_options: BootstrapEntityOptions, chunks: number[]) {
   const imports = chunks.map(num => `import {resourcesChunk${num}} from './resourcesChunk${num}';`).join("\n");
@@ -48,8 +49,15 @@ const getRequiredLinkPermissions = (entity: Entity, showIn: 'showInCreate' | 'sh
 
 const permissionsListLiteral = (permissions: string[]) => `[${permissions.map((p) => `'${p}'`).join(', ')}]`
 
+export const getRecordRepresentationProp = (entity: Entity) => entity.titleFields
+  ? `recordRepresentation={localizedRepresentation({${Object.entries(entity.titleFields)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([lang, field]) => `${lang}: '${field}'`)
+    .join(', ')}}, '${entity.titleField}')}`
+  : `recordRepresentation='${entity.titleField}'`
+
 function genChunk(_options: BootstrapEntityOptions, num: number, entities: Entity[]) {
-  return `${imports}
+  return `${getImports(entities.some((e) => e.titleFields))}
 
 ${entities.map((m) => `const Loadable${pascalSingular(m.name)}Show = Loadable(() => import('./pages/${m.name}/${pascalSingular(m.name)}Show'));${m.updatableByUser ? `
 const Loadable${pascalSingular(m.name)}Edit = Loadable(() => import('./pages/${m.name}/${pascalSingular(m.name)}Edit'));` : ""}${m.creatableByUser ? `
@@ -72,7 +80,7 @@ ${entities.map((entity) => {
       create={${entity.creatableByUser ? `withPermission(permissions, ${permissionsListLiteral(createPermissions)}, Loadable${pascalSingular(entity.name)}Create)` : "NotFoundPage"}}
       list={withPermission(permissions, ${permissionsListLiteral(listPermissions)}, Loadable${pascalSingular(entity.name)}List)}
       options={{label: translate('${plural(entity.type)}.${entity.name}.title.singular')}}
-      recordRepresentation='${entity.titleField}'
+      ${getRecordRepresentationProp(entity)}
     />,`
   }).join('\n')}
   ];

@@ -306,7 +306,10 @@ export type BaseEntity = {
 
 export type BaseSavableEntity = BaseEntity & {
   // titleField: Field;
+  /** Default title field; with `titleFields` it is the default-language field. */
   titleField: string
+  /** Language → title field, set by `setTitleFieldByName({ru: ..., en: ...})`. Keys equal the system languages. */
+  titleFields?: Record<string, string>
   keyField: string
   // keyField: IdField;
   singleKey: boolean

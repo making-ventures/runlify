@@ -9,6 +9,7 @@ import uiDashboardTmpl from '../../generators/fileTemplates/ui/Dashboard'
 import uiPermissionPageTmpl from '../../generators/fileTemplates/ui/PermissionPage'
 import uiNotFoundPageTmpl from '../../generators/fileTemplates/ui/NotFoundPage'
 import uiPermissionsTmpl from '../../generators/fileTemplates/ui/utils/permissions'
+import uiLocalizedRepresentationTmpl from '../../generators/fileTemplates/ui/utils/localizedRepresentation'
 import { uiFunctionsTmpl } from '../../generators/fileTemplates/ui/functions/Functions'
 import { uiAdditionalRoutesTmpl } from '../../generators/fileTemplates/ui/additionalRoutes'
 import uiRoutesTmpl from '../../generators/fileTemplates/ui/environment/src/routes'
@@ -176,6 +177,13 @@ const generateFrontSrc = (fileCreator: FileCreator, args: ProjectWideGenerationA
     fileCreator.create(
       resolveUiPath(args, GenerationPathCategory.UiPermissionsUtils),
       uiPermissionsTmpl(),
+      addWarnings({options: args.options})
+    );
+
+    // Per-language record titles (recordRepresentation helper)
+    fileCreator.create(
+      resolveUiPath(args, GenerationPathCategory.UiLocalizedRepresentationUtils),
+      uiLocalizedRepresentationTmpl(),
       addWarnings({options: args.options})
     );
   }

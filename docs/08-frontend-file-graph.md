@@ -84,7 +84,8 @@
     │       └── index.ts                    [once]  Assembles the above + custom keys, per language
     │
     ├── utils/
-    │   └── permissions.ts                  [gen]   hasPermission / hasAnyPermission / hasAllPermissions / withPermission
+    │   ├── permissions.ts                  [gen]   hasPermission / hasAnyPermission / hasAllPermissions / withPermission
+    │   └── localizedRepresentation.ts      [gen]   recordRepresentation for per-language titles — see [03-entity-types.md](./03-entity-types.md#title-field)
     │
     └── environment/
         ├── src/

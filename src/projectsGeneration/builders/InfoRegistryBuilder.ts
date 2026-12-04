@@ -110,7 +110,7 @@ export class InfoRegistryBuilder extends BaseSavableEntityBuilder {
     this.dimensions.push(dimension)
 
     if (isTitleField) {
-      this.setTitleFieldByName(name)
+      this.markAsTitleField(name)
     }
 
     return dimension
@@ -175,7 +175,7 @@ export class InfoRegistryBuilder extends BaseSavableEntityBuilder {
     this.resources.push(resource)
 
     if (isTitleField) {
-      this.setTitleFieldByName(name)
+      this.markAsTitleField(name)
     }
 
     return resource

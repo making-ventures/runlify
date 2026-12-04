@@ -174,7 +174,7 @@ class SumRegistryBuilder extends BaseSavableEntityBuilder {
     this.dimensions.push(dimension)
 
     if (isTitleField) {
-      this.setTitleFieldByName(name)
+      this.markAsTitleField(name)
     }
 
     return dimension
@@ -195,7 +195,7 @@ class SumRegistryBuilder extends BaseSavableEntityBuilder {
     this.resources.push(resource)
 
     if (isTitleField) {
-      this.setTitleFieldByName(name)
+      this.markAsTitleField(name)
     }
 
     return resource
