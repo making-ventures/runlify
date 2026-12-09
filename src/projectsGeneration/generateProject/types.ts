@@ -1,13 +1,10 @@
-export interface FileToCreate {
-  path: string;
-  content: string;
-  ifNotExists: boolean;
-  handlers: FileHandler[];
-}
+import {FileToHeader, RequestableFileHeader} from './fileHeaders'
 
-export type FileHandler = (content: string) => string
+export type FileToCreate = FileToHeader
 
 export interface FileCreator {
-  createIfNotExists: (path: string, content: string, handlers?: FileHandler[]) => void;
-  create: (path: string, content: string, handlers?: FileHandler[]) => void;
+  /** Written on every regen; headers come from the rules in `fileHeaders.ts`. */
+  create: (path: string, content: string) => void;
+  /** Written only if missing; headers come from the rules, plus the ones it asks for. */
+  createIfNotExists: (path: string, content: string, requestedHeaders?: readonly RequestableFileHeader[]) => void;
 }

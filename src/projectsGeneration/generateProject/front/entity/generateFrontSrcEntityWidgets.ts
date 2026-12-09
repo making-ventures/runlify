@@ -3,7 +3,6 @@ import {pascal} from '../../../../utils/cases'
 import {EntityWideGenerationArgs} from '../../../args'
 import {uiListWidgetTmpl} from '../../../generators/fileTemplates/ui/widgets/list/ListWidget'
 import {uiCountWidgetTmpl} from '../../../generators/fileTemplates/ui/widgets/count/CountWidget'
-import {addWarnings} from '../../fileHandlers'
 import {
   GenerationPathCategory,
   resolveGenerationPath,
@@ -32,16 +31,14 @@ const generateFrontSrcEntityWidgets = (
     if (options.genUiCountWidget) {
       fileCreator.create(
         resolveUiWidgetPath(GenerationPathCategory.UiWidgetCount),
-        uiCountWidgetTmpl(args),
-        addWarnings({options: args.options})
+        uiCountWidgetTmpl(args)
       );
     }
 
     if (options.genUiListWidget) {
       fileCreator.create(
         resolveUiWidgetPath(GenerationPathCategory.UiWidgetList),
-        uiListWidgetTmpl(args),
-        addWarnings({options: args.options})
+        uiListWidgetTmpl(args)
       );
     }
   }

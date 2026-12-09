@@ -1,4 +1,5 @@
 import { FileCreator } from '../../types'
+import { FileHeader } from '../../fileHeaders'
 import { uiTranslationsLangDocsTmpl } from '../../../generators/fileTemplates/ui/i18n/lang/uiLangDocsTmpl'
 import { uiTranslationsLangReportsTmpl } from '../../../generators/fileTemplates/ui/i18n/lang/uiLangReportsTmpl'
 import { uiTranslationsLangCatalogsTmpl } from '../../../generators/fileTemplates/ui/i18n/lang/uiLangCatalogsTmpl'
@@ -9,11 +10,6 @@ import { uiI18nValidationTmpl } from '../../../generators/fileTemplates/ui/i18n/
 import { uiI18nIndexTmpl } from '../../../generators/fileTemplates/ui/i18n/skeleton/uiI18nIndexTmpl'
 import { ProjectWideGenerationArgs } from '../../../args'
 import { join } from 'path'
-import {
-  addWarnings,
-  addGeneratedOnceNotice,
-  disableEslintForCode,
-} from '../../fileHandlers'
 import {
   GenerationPathCategory,
   resolveGenerationPath,
@@ -40,7 +36,6 @@ const generateFrontSrcEntityTranslationsDocs = (
     fileCreator.create(
       resolveUiI18nPath(args, GenerationPathCategory.UiI18nDocs, lang.id),
       uiTranslationsLangDocsTmpl(args, lang.id),
-      addWarnings({ options: args.options }),
     )
   }
 }
@@ -53,7 +48,6 @@ const generateFrontSrcEntityTranslationsCatalogs = (
     fileCreator.create(
       resolveUiI18nPath(args, GenerationPathCategory.UiI18nCatalogs, lang.id),
       uiTranslationsLangCatalogsTmpl(args, lang.id),
-      addWarnings({ options: args.options }),
     )
   }
 }
@@ -70,7 +64,6 @@ const generateFrontSrcEntityTranslationsInfoRegistries = (
         lang.id,
       ),
       uiTranslationsLangInfoRegistriesTmpl(args, lang.id),
-      addWarnings({ options: args.options }),
     )
   }
 }
@@ -87,7 +80,6 @@ const generateFrontSrcEntityTranslationsSumRegistries = (
         lang.id,
       ),
       uiTranslationsLangSumRegistriesTmpl(args, lang.id),
-      addWarnings({ options: args.options }),
     )
   }
 }
@@ -100,7 +92,6 @@ const generateFrontSrcEntityTranslationsReports = (
     fileCreator.create(
       resolveUiI18nPath(args, GenerationPathCategory.UiI18nReports, lang.id),
       uiTranslationsLangReportsTmpl(args, lang.id),
-      addWarnings({ options: args.options }),
     )
   }
 }
@@ -111,10 +102,7 @@ const generateFrontSrcEntityTranslationsTypes = (
 ) => {
   const filePath = join(args.options.detachedUiProject, 'src/i18n/types.ts')
 
-  fileCreator.createIfNotExists(filePath, uiI18nTypesTmpl(), [
-    addGeneratedOnceNotice,
-    disableEslintForCode,
-  ])
+  fileCreator.createIfNotExists(filePath, uiI18nTypesTmpl(), [FileHeader.EslintDisable])
 }
 
 const generateFrontSrcEntityTranslationsValidation = (
@@ -127,10 +115,7 @@ const generateFrontSrcEntityTranslationsValidation = (
       `src/i18n/${lang.id}/${lang.id}Validation.ts`,
     )
 
-    fileCreator.createIfNotExists(filePath, uiI18nValidationTmpl(lang.id), [
-      addGeneratedOnceNotice,
-      disableEslintForCode,
-    ])
+    fileCreator.createIfNotExists(filePath, uiI18nValidationTmpl(lang.id), [FileHeader.EslintDisable])
   }
 }
 
@@ -144,10 +129,7 @@ const generateFrontSrcEntityTranslationsIndex = (
       `src/i18n/${lang.id}/index.ts`,
     )
 
-    fileCreator.createIfNotExists(filePath, uiI18nIndexTmpl(lang.id), [
-      addGeneratedOnceNotice,
-      disableEslintForCode,
-    ])
+    fileCreator.createIfNotExists(filePath, uiI18nIndexTmpl(lang.id), [FileHeader.EslintDisable])
   }
 }
 

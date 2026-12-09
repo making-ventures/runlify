@@ -44,6 +44,8 @@ export const defaultBootstrapEntityOptions = {
   graphSchemaMode: 'files' as 'files' | 'runtime_meta',
   genUiResources: true,
   skipWarningThisIsGenerated: false,
+  /** Put `/* eslint-disable *\/` at the top of every regenerated JS/TS file. Headers: see generateProject/fileHeaders.ts. */
+  disableEslintInGeneratedFiles: false,
   genPrismaSchema: true,
   genContext: true,
   typesOnly: false,

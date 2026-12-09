@@ -8,7 +8,6 @@ import {initCommonEnumTmpl} from '../../../../generators/fileTemplates/back/init
 import {initDevEnumTmpl} from '../../../../generators/fileTemplates/back/initDev'
 import {backEntitiesEnumTmpl} from '../../../../generators/fileTemplates/back/backEntitiesEnumTmpl'
 import {initEntities} from '../../../../generators/fileTemplates/back/initEntities'
-import {addWarnings} from '../../../fileHandlers'
 import {
   GenerationPathCategory,
   GenerationPathVars,
@@ -36,8 +35,7 @@ const generateBackEnums = (fileCreator: FileCreator, args: ProjectWideGeneration
         resolveBackPath(args, GenerationPathCategory.BackTypeEnum, {
           pascalSingular: pascal(singular(entity.name)),
         }),
-        enumTmpl(entity, args.options),
-        addWarnings({options: args.options})
+        enumTmpl(entity, args.options)
       )
     })
 }
@@ -48,8 +46,7 @@ const generateBackEntityEnum = (
 ) => {
   fileCreator.create(
     resolveBackPath(args, GenerationPathCategory.BackTypeEntityEnum),
-    backEntitiesEnumTmpl(args),
-    addWarnings({options: args.options})
+    backEntitiesEnumTmpl(args)
   )
 }
 
@@ -64,8 +61,7 @@ const generateBackEnumsInit = (
         resolveBackPath(args, GenerationPathCategory.BackInitCommonEnum, {
           PascalEntity: pascal(entity.name),
         }),
-        initCommonEnumTmpl(entity, args.options),
-        addWarnings({options: args.options})
+        initCommonEnumTmpl(entity, args.options)
       )
   })
 }
@@ -76,8 +72,7 @@ const generateBackEntitiesEnumInit = (
 ) => {
   fileCreator.create(
     resolveBackPath(args, GenerationPathCategory.BackInitCommonEntities),
-    initEntities(args),
-    addWarnings({options: args.options})
+    initEntities(args)
   )
 }
 
@@ -89,8 +84,7 @@ const generateBackDevEnums = (fileCreator: FileCreator, args: ProjectWideGenerat
         resolveBackPath(args, GenerationPathCategory.BackTypeDevEnum, {
           pascalSingular: pascal(singular(entity.name)),
         }),
-        devEnumTmpl(entity, args.options),
-        addWarnings({options: args.options})
+        devEnumTmpl(entity, args.options)
       )
     })
 }
@@ -106,8 +100,7 @@ const generateBackDevEnumsInit = (
         resolveBackPath(args, GenerationPathCategory.BackInitDevEnum, {
           PascalEntity: pascal(entity.name),
         }),
-        initDevEnumTmpl(entity, args.options),
-        addWarnings({options: args.options})
+        initDevEnumTmpl(entity, args.options)
       )
     })
 }

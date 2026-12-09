@@ -10,7 +10,6 @@ import {backEntityPermissionToGraphqlTmpl} from '../../../../generators/fileTemp
 import {backEntityAdditionalPermissionToGraphqlTmpl} from '../../../../generators/fileTemplates/back/graph/entityAdditionalPermissionToGraphqlTmpl'
 import {backBasePermissionToGraphqlTmpl} from '../../../../generators/fileTemplates/back/graph/entityBasePermissionToGraphql'
 import {backAdditionalTypesTmpl} from '../../../../generators/fileTemplates/back/graph/additionalTypes'
-import {addWarnings} from '../../../fileHandlers'
 import {
   GenerationPathCategory,
   resolveGenerationPath,
@@ -45,8 +44,7 @@ const generateBackEntityGraph = (
     if (!buildsRuntimeMetaGraph) {
       fileCreator.create(
         resolveGraphPath(GenerationPathCategory.BackGraphEntityBaseTypeDefs),
-        backBaseTypesTmpl(printSchema(genGraphCrudSchema(entity)), options),
-        addWarnings({options})
+        backBaseTypesTmpl(printSchema(genGraphCrudSchema(entity)), options)
       );
     }
 
@@ -62,8 +60,7 @@ const generateBackEntityGraph = (
       if (!buildsRuntimeMetaGraph) {
         fileCreator.create(
           resolveGraphPath(GenerationPathCategory.BackGraphEntityBaseResolvers),
-          backBaseResolversTmpl(args),
-          addWarnings({options})
+          backBaseResolversTmpl(args)
         );
       }
       fileCreator.createIfNotExists(
@@ -76,18 +73,15 @@ const generateBackEntityGraph = (
     if (!buildsRuntimeMetaGraph) {
       fileCreator.create(
         resolveGraphPath(GenerationPathCategory.BackGraphEntityPermissionsToGraphql),
-        backEntityPermissionToGraphqlTmpl(args),
-        addWarnings({options})
+        backEntityPermissionToGraphqlTmpl(args)
       );
       fileCreator.create(
         resolveGraphPath(GenerationPathCategory.BackGraphEntityBasePermissionsToGraphql),
-        backBasePermissionToGraphqlTmpl(args),
-        addWarnings({options})
+        backBasePermissionToGraphqlTmpl(args)
       );
       fileCreator.create(
         resolveGraphPath(GenerationPathCategory.BackGraphEntityAdditionalPermissionsToGraphql),
-        backEntityAdditionalPermissionToGraphqlTmpl(args),
-        addWarnings({options})
+        backEntityAdditionalPermissionToGraphqlTmpl(args)
       );
     }
   }

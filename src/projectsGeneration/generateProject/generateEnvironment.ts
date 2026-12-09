@@ -44,7 +44,6 @@ import {uiCiNotifyTmpl} from '../generators/fileTemplates/ui/environment/ciNotif
 import {ciNotifyTmpl} from '../generators/fileTemplates/back/environment/ciNotify'
 import {uiGetAdditionalMethodsTmpl} from '../generators/fileTemplates/ui/environment/src/dataProvider/getAdditionalMethods'
 import {environmentTracerTmpl} from '../generators/fileTemplates/back/environment/src/tracing'
-import {addWarnings} from './fileHandlers'
 import {
   GenerationPathCategory,
   GenerationPathVars,
@@ -86,8 +85,7 @@ export const generateEnvironment = (
   if (opts.corePrismaGetter) {
     fileCreator.create(
       resolveEnvPath(GenerationPathCategory.BackClientsGetPrisma),
-      prismaGetterTmpl(projectWideGenerationArgs, prismaMajor),
-      addWarnings({options: opts})
+      prismaGetterTmpl(projectWideGenerationArgs, prismaMajor)
     )
 
     if (isPrisma7) {
@@ -101,8 +99,7 @@ export const generateEnvironment = (
   if (opts.corePrismaGetter) {
     fileCreator.create(
       resolveEnvPath(GenerationPathCategory.BackClientsGetQueue),
-      getQueueTmpl(opts),
-      addWarnings({options: opts})
+      getQueueTmpl(opts)
     )
   }
 
@@ -110,8 +107,7 @@ export const generateEnvironment = (
   if (opts.coreIndex) {
     fileCreator.create(
       resolveEnvPath(GenerationPathCategory.BackIndex),
-      environmentIndexTmpl(opts),
-      addWarnings({options: opts})
+      environmentIndexTmpl(opts)
     )
     fileCreator.createIfNotExists(
       resolveEnvPath(GenerationPathCategory.BackTracing),
@@ -139,8 +135,7 @@ export const generateEnvironment = (
             database: 'main',
             forShards: false,
             ...schemaOpts,
-          }),
-          addWarnings({options: opts})
+          })
         )
 
         if (opts.sharding) {
@@ -150,46 +145,39 @@ export const generateEnvironment = (
               database: 'main',
               forShards: true,
               ...schemaOpts,
-            }),
-            addWarnings({options: opts})
+            })
           )
 
           fileCreator.create(
             resolveEnvPath(GenerationPathCategory.BackPrismaShardsDeployConnection),
-            genDeployConnectionPrisma('main', prismaMajor),
-            addWarnings({options: opts})
+            genDeployConnectionPrisma('main', prismaMajor)
           )
 
           if (isPrisma7) {
             fileCreator.create(
               resolveEnvPath(GenerationPathCategory.BackPrismaShardsConfig),
-              genShardsPrismaConfig(),
-              addWarnings({options: opts})
+              genShardsPrismaConfig()
             )
             fileCreator.create(
               resolveEnvPath(GenerationPathCategory.BackPrismaShardsDeployConfig),
-              genShardsDeployPrismaConfig(),
-              addWarnings({options: opts})
+              genShardsDeployPrismaConfig()
             )
           }
         }
 
         fileCreator.create(
           resolveEnvPath(GenerationPathCategory.BackPrismaDeployConnection),
-          genDeployConnectionPrisma('main', prismaMajor),
-          addWarnings({options: opts})
+          genDeployConnectionPrisma('main', prismaMajor)
         )
 
         if (isPrisma7) {
           fileCreator.create(
             resolveEnvPath(GenerationPathCategory.BackPrismaConfig),
-            genMainPrismaConfig(),
-            addWarnings({options: opts})
+            genMainPrismaConfig()
           )
           fileCreator.create(
             resolveEnvPath(GenerationPathCategory.BackPrismaDeployConfig),
-            genMainDeployPrismaConfig(),
-            addWarnings({options: opts})
+            genMainDeployPrismaConfig()
           )
         }
       } else {
@@ -208,26 +196,22 @@ export const generateEnvironment = (
             database,
             forShards: false,
             ...schemaOpts,
-          }),
-          addWarnings({options: opts})
+          })
         )
 
         fileCreator.create(
           resolveEnvPath(GenerationPathCategory.BackPrismaDatabaseDeployConnection, dbVars),
-          genDeployConnectionPrisma(database, prismaMajor),
-          addWarnings({options: opts})
+          genDeployConnectionPrisma(database, prismaMajor)
         )
 
         if (isPrisma7) {
           fileCreator.create(
             resolveEnvPath(GenerationPathCategory.BackPrismaDatabaseConfig, dbVars),
-            genExtraDbPrismaConfig(database),
-            addWarnings({options: opts})
+            genExtraDbPrismaConfig(database)
           )
           fileCreator.create(
             resolveEnvPath(GenerationPathCategory.BackPrismaDatabaseDeployConfig, dbVars),
-            genExtraDbDeployPrismaConfig(database),
-            addWarnings({options: opts})
+            genExtraDbDeployPrismaConfig(database)
           )
         }
 
@@ -250,15 +234,13 @@ provider = "postgresql"
     // chart itself
     fileCreator.create(
       resolveEnvPath(GenerationPathCategory.BackChartChart),
-      chartTmpl(projectWideGenerationArgs),
-      addWarnings({options: opts, fileType: 'yaml'})
+      chartTmpl(projectWideGenerationArgs)
     )
     // chart values
     if (opts.genBackChartValues) {
       fileCreator.create(
         resolveEnvPath(GenerationPathCategory.BackChartValues),
-        chartValuesTmpl(projectWideGenerationArgs),
-        addWarnings({options: opts, fileType: 'yaml'})
+        chartValuesTmpl(projectWideGenerationArgs)
       )
     }
 
@@ -266,14 +248,12 @@ provider = "postgresql"
     if (opts.genBackChartIngress) {
       fileCreator.create(
         resolveEnvPath(GenerationPathCategory.BackChartIngress),
-        chartIngressTmpl(),
-        addWarnings({options: opts, fileType: 'yaml'})
+        chartIngressTmpl()
       )
     }
     fileCreator.create(
       resolveEnvPath(GenerationPathCategory.BackChartBack),
-      chartBackTmpl(projectWideGenerationArgs),
-      addWarnings({options: opts, fileType: 'yaml'})
+      chartBackTmpl(projectWideGenerationArgs)
     )
   }
 
@@ -281,8 +261,7 @@ provider = "postgresql"
   if (opts.genBackGitlabCi) {
     fileCreator.create(
       resolveEnvPath(GenerationPathCategory.BackGitlabCi),
-      gitlabCiTmpl(projectWideGenerationArgs),
-      addWarnings({options: opts, fileType: 'yaml'})
+      gitlabCiTmpl(projectWideGenerationArgs)
     )
   }
 
@@ -298,8 +277,7 @@ provider = "postgresql"
   if (opts.genDockerfileBack) {
   fileCreator.create(
       resolveEnvPath(GenerationPathCategory.BackDockerfile),
-      dockerfileTmplBack(projectWideGenerationArgs),
-      addWarnings({options: opts, fileType: 'yaml'})
+      dockerfileTmplBack(projectWideGenerationArgs)
     )
   }
 
@@ -308,8 +286,7 @@ provider = "postgresql"
     if (opts.genUIApp) {
       fileCreator.create(
         resolveEnvPath(GenerationPathCategory.UiApp),
-        uiAppTmpl(projectWideGenerationArgs, opts),
-        addWarnings({options: opts})
+        uiAppTmpl(projectWideGenerationArgs, opts)
       )
     }
 
@@ -317,41 +294,35 @@ provider = "postgresql"
     if (opts.genUiMenu) {
       fileCreator.create(
         resolveEnvPath(GenerationPathCategory.UiLayoutMenu),
-        uiLayoutMenuTmpl(opts),
-        addWarnings({options: opts})
+        uiLayoutMenuTmpl(opts)
       )
     }
 
     if (opts.genUiAppBar) {
       fileCreator.create(
         resolveEnvPath(GenerationPathCategory.UiLayoutAppBar),
-        uiLayoutAppBarTmpl(opts),
-        addWarnings({options: opts})
+        uiLayoutAppBarTmpl(opts)
       )
     }
 
     fileCreator.create(
       resolveEnvPath(GenerationPathCategory.UiSpacesContext),
-      uiSpacesContextTmpl(projectWideGenerationArgs),
-      addWarnings({options: opts})
+      uiSpacesContextTmpl(projectWideGenerationArgs)
     )
 
     fileCreator.create(
       resolveEnvPath(GenerationPathCategory.UiDataProvider),
-      uiDataProviderTmpl(entities, opts),
-      addWarnings({options: opts})
+      uiDataProviderTmpl(entities, opts)
     )
 
     fileCreator.create(
       resolveEnvPath(GenerationPathCategory.UiDataProviderGetAdditionalMethods),
-      uiGetAdditionalMethodsTmpl(projectWideGenerationArgs.system.additionalServices, opts),
-      addWarnings({options: opts})
+      uiGetAdditionalMethodsTmpl(projectWideGenerationArgs.system.additionalServices, opts)
     )
 
     fileCreator.create(
       resolveEnvPath(GenerationPathCategory.UiI18nProvider),
-      uiI18nProviderTmpl(projectWideGenerationArgs, opts),
-      addWarnings({options: opts})
+      uiI18nProviderTmpl(projectWideGenerationArgs, opts)
     )
 
     // chart front
@@ -359,27 +330,23 @@ provider = "postgresql"
       // chart itself
       fileCreator.create(
         resolveEnvPath(GenerationPathCategory.UiChartChart),
-        uiChartTmpl(projectWideGenerationArgs),
-        addWarnings({options: opts, fileType: 'yaml'})
+        uiChartTmpl(projectWideGenerationArgs)
       )
       // chart values
       fileCreator.create(
         resolveEnvPath(GenerationPathCategory.UiChartValues),
-        uiChartValuesTmpl(projectWideGenerationArgs),
-        addWarnings({options: opts, fileType: 'yaml'})
+        uiChartValuesTmpl(projectWideGenerationArgs)
       )
 
       fileCreator.create(
         resolveEnvPath(GenerationPathCategory.UiChartFront),
-        uiChartFrontTmpl(projectWideGenerationArgs),
-        addWarnings({options: opts, fileType: 'yaml'})
+        uiChartFrontTmpl(projectWideGenerationArgs)
       ) 
       // chart ingress
       if (opts.genUiChartIngress) {
         fileCreator.create(
           resolveEnvPath(GenerationPathCategory.UiChartIngress),
-          uiChartIngressTmpl(),
-          addWarnings({options: opts, fileType: 'yaml'})
+          uiChartIngressTmpl()
         )
       }
     }
@@ -388,8 +355,7 @@ provider = "postgresql"
     if (opts.genUiGitlabCi) {
       fileCreator.create(
         resolveEnvPath(GenerationPathCategory.UiGitlabCi),
-        uiGitlabCiTmpl(projectWideGenerationArgs),
-        addWarnings({options: opts, fileType: 'yaml'})
+        uiGitlabCiTmpl(projectWideGenerationArgs)
       )
     }
 
@@ -405,8 +371,7 @@ provider = "postgresql"
     if (opts.genDockerfileUI) {
     fileCreator.create(
       resolveEnvPath(GenerationPathCategory.UiDockerfile),
-      dockerfileTmplUI(projectWideGenerationArgs),
-        addWarnings({options: opts, fileType: 'yaml'})
+      dockerfileTmplUI(projectWideGenerationArgs)
       )
     }
   } // end genFrontend

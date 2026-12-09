@@ -22,7 +22,6 @@ import {tenantIdRequiredHooksTmpl} from '../../../../generators/fileTemplates/ba
 import {configTmpl} from '../../../../generators/fileTemplates/back/services/entity/config'
 import {prismaServiceBaseClassTmpl} from '../../../../generators/fileTemplates/back/services/entity/class'
 import {prismaAdditionalServiceClassTmpl} from '../../../../generators/fileTemplates/back/services/entity/additionalClass'
-import {addWarnings} from '../../../fileHandlers'
 
 const generateBackEntityService = (
   fileCreator: FileCreator,
@@ -56,8 +55,7 @@ const generateBackEntityService = (
     const generatedClassService = prismaServiceBaseClassTmpl(args);
     fileCreator.create(
       resolveBackPath(GenerationPathCategory.BackServiceClass),
-      generatedClassService,
-      addWarnings({options: args.options})
+      generatedClassService
     );
 
     const config = configTmpl(
@@ -67,8 +65,7 @@ const generateBackEntityService = (
     );
     fileCreator.create(
       resolveBackPath(GenerationPathCategory.BackServiceConfig),
-      config,
-      addWarnings({options: args.options})
+      config
     );
 
     fileCreator.createIfNotExists(
@@ -87,15 +84,13 @@ const generateBackEntityService = (
 
       fileCreator.create(
         resolveBackPath(GenerationPathCategory.BackHookTenantIdRequiredHooks),
-        tenantIdRequiredHooksTmpl(args),
-        addWarnings({options: args.options})
+        tenantIdRequiredHooksTmpl(args)
       );
     }
 
     fileCreator.create(
       resolveBackPath(GenerationPathCategory.BackHookInitBuiltInHooks),
-      initBuiltInHooksTmpl(args),
-      addWarnings({options: args.options})
+      initBuiltInHooksTmpl(args)
     );
 
     if (entity.storage !== 'elastic' && entity.storage !== 'clickhouse') {

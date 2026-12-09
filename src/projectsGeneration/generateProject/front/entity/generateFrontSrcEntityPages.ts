@@ -23,7 +23,6 @@ import {uiDescriptorListIndexTmpl} from '../../../generators/fileTemplates/ui/pa
 import {uiDescriptorShowIndexTmpl} from '../../../generators/fileTemplates/ui/pages/EntityDescriptor/showIndex'
 import {uiDescriptorCreateIndexTmpl} from '../../../generators/fileTemplates/ui/pages/EntityDescriptor/createIndex'
 import {uiDescriptorEditIndexTmpl} from '../../../generators/fileTemplates/ui/pages/EntityDescriptor/editIndex'
-import {addWarnings} from '../../fileHandlers'
 import {existsSync} from 'fs'
 import {
   GenerationPathCategory,
@@ -75,8 +74,7 @@ const generateEntityUiDescriptor = (
       slotsImportPath: existsSync(slotsPath)
         ? `./${pascalSingular(entity.name)}Slots`
         : undefined,
-    }),
-    addWarnings({options: args.options})
+    })
   );
 
   if (options.forms.list) {
@@ -153,22 +151,19 @@ const generateEntityUiShow = (
     );
     fileCreator.create(
       resolveUiPagePath(args, GenerationPathCategory.UiPageShowDefaultMainTab),
-      defaultMainTab,
-      addWarnings({options: args.options})
+      defaultMainTab
     );
 
     // DefaultEntityShow
     fileCreator.create(
       resolveUiPagePath(args, GenerationPathCategory.UiPageShowDefaultEntityShow),
-      uiDefaultShowTmpl(args),
-      addWarnings({options: args.options})
+      uiDefaultShowTmpl(args)
     );
 
     // DefaultActions
     fileCreator.create(
       resolveUiPagePath(args, GenerationPathCategory.UiPageShowDefaultActions),
-      uiDefaultActionTmpl(args),
-      addWarnings({options: args.options})
+      uiDefaultActionTmpl(args)
     );
 
     // index
@@ -202,8 +197,7 @@ const generateEntityUiShow = (
           OwnerPascal: pascal(ownerEntity.name),
           FromFieldPascal: pascal(link.fromField.name),
         }),
-        dependencyTab,
-        addWarnings({options: args.options})
+        dependencyTab
       );
     }
   }
@@ -220,8 +214,7 @@ const generateEntityUiCreate = (
   if (!options.typesOnly && options.forms.create) {
     fileCreator.create(
       resolveUiPagePath(args, GenerationPathCategory.UiPageCreateDefault),
-      uiDefaultCreateTmpl(args),
-      addWarnings({options: args.options})
+      uiDefaultCreateTmpl(args)
     );
     fileCreator.createIfNotExists(
       resolveUiPagePath(args, GenerationPathCategory.UiPageCreateIndex),
@@ -241,8 +234,7 @@ const generateEntityUiEdit = (
   if (!options.typesOnly && options.forms.edit) {
     fileCreator.create(
       resolveUiPagePath(args, GenerationPathCategory.UiPageEditDefault),
-      uiDefaultEditTmpl(args),
-      addWarnings({options: args.options})
+      uiDefaultEditTmpl(args)
     );
     fileCreator.createIfNotExists(
       resolveUiPagePath(args, GenerationPathCategory.UiPageEditIndex),
@@ -262,8 +254,7 @@ const generateEntityUiList = (
   if (!options.typesOnly && options.forms.list) {
     fileCreator.create(
       resolveUiPagePath(args, GenerationPathCategory.UiPageListDefault),
-      uiDefaultListTmpl(args),
-      addWarnings({options: args.options})
+      uiDefaultListTmpl(args)
     );
     fileCreator.createIfNotExists(
       resolveUiPagePath(args, GenerationPathCategory.UiPageListFilter),
@@ -275,8 +266,7 @@ const generateEntityUiList = (
     );
     fileCreator.create(
       resolveUiPagePath(args, GenerationPathCategory.UiPageListDefaultFilter),
-      uiDefaultFilterTmpl(args),
-      addWarnings({options: args.options})
+      uiDefaultFilterTmpl(args)
     );
     fileCreator.createIfNotExists(
       resolveUiPagePath(args, GenerationPathCategory.UiPageListIndex),

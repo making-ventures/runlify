@@ -2,7 +2,6 @@ import {FileCreator} from '../../types'
 import {pascalSingular} from '../../../../utils/cases'
 import {EntityWideGenerationArgs} from '../../../args'
 import {uiGetEntityValidationTmpl} from '../../../generators/fileTemplates/ui/pages/getEntityValidation'
-import {addWarnings} from '../../fileHandlers'
 import {
   GenerationPathCategory,
   resolveGenerationPath,
@@ -37,8 +36,7 @@ const generateFrontSrcGetEntityValidation = (
 
   fileCreator.create(
     filePath,
-    uiGetEntityValidationTmpl(args),
-    addWarnings({options: args.options})
+    uiGetEntityValidationTmpl(args)
   )
 }
 

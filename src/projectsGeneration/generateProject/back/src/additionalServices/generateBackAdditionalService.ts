@@ -7,7 +7,6 @@ import {backAdditionalServicePermissionToGraphqlTmpl} from '../../../../generato
 import {genGraphAdditionalServiceSchema} from '../../../../generators/graph/genGraphAdditionalServiceSchema'
 import {backAdditionalServiceTypesTmpl} from '../../../../generators/fileTemplates/back/services/additionalService/types'
 import {FileCreator} from '../../../types'
-import {addWarnings} from '../../../fileHandlers'
 import {
   GenerationPathCategory,
   GenerationPathVars,
@@ -38,8 +37,7 @@ const generateBackAdditionalService = (
     resolveBackPath(args, GenerationPathCategory.BackAdditionalServiceTypes, {
       ServiceName: serviceName,
     }),
-    backAdditionalServiceTypesTmpl(args),
-    addWarnings({options: args.options})
+    backAdditionalServiceTypesTmpl(args)
   );
 
   // Graph schema
@@ -48,8 +46,7 @@ const generateBackAdditionalService = (
       resolveBackPath(args, GenerationPathCategory.BackAdditionalServiceGraphTypeDefs, {
         serviceName: service.name,
       }),
-      backAdditionalServiceTypeDefsTmpl(printSchema(genGraphAdditionalServiceSchema(service)), options),
-      addWarnings({options: args.options})
+      backAdditionalServiceTypeDefsTmpl(printSchema(genGraphAdditionalServiceSchema(service)), options)
     );
   }
 
@@ -59,8 +56,7 @@ const generateBackAdditionalService = (
       resolveBackPath(args, GenerationPathCategory.BackAdditionalServiceGraphResolvers, {
         serviceName: service.name,
       }),
-      backAdditionalServiceResolversTmpl(args),
-      addWarnings({options: args.options})
+      backAdditionalServiceResolversTmpl(args)
     );
   }
 
@@ -70,8 +66,7 @@ const generateBackAdditionalService = (
       resolveBackPath(args, GenerationPathCategory.BackAdditionalServiceGraphPermissionsToGraphql, {
         serviceName: service.name,
       }),
-      backAdditionalServicePermissionToGraphqlTmpl(args),
-      addWarnings({options: args.options})
+      backAdditionalServicePermissionToGraphqlTmpl(args)
     );
   }
 }
