@@ -34,7 +34,8 @@ export interface Config {
     .map((v) => `${camelCase(v.name)}${v.required ? '' : '?'}: ${getTSTypeForEnvVar(v.type)};`).join('\n  ')}
 }
 
-export const envVarsConfig: EnvVarConfig[] = [{${system.configVars
+export const envVarsConfig: EnvVarConfig[] = [
+  {${system.configVars
   .filter((v) => v.scopes.includes('back'))
   .map((v) => `
   id: '${v.name}',
@@ -43,6 +44,8 @@ export const envVarsConfig: EnvVarConfig[] = [{${system.configVars
   required: ${v.required},
   hidden: ${v.hidden},
   editable: ${v.editable},`)
-  .join('\n}, {')}
-}];
+  .join(`\n},
+    {`)}
+  }
+];
 `
