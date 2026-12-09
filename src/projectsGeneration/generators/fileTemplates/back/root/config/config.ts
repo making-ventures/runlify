@@ -38,14 +38,14 @@ export const envVarsConfig: EnvVarConfig[] = [
   {${system.configVars
   .filter((v) => v.scopes.includes('back'))
   .map((v) => `
-  id: '${v.name}',
-  type: '${v.type}',
-  title: '${v.needFor}',
-  required: ${v.required},
-  hidden: ${v.hidden},
-  editable: ${v.editable},`)
-  .join(`\n},
-    {`)}
+    id: '${v.name}',
+    type: '${v.type}',
+    title: '${v.needFor}',
+    required: ${v.required},
+    hidden: ${v.hidden},
+    editable: ${v.editable},`)
+  .join(`\n  },
+  {`)}
   }
 ];
 `
