@@ -5,7 +5,6 @@ import {pascalCase} from 'change-case'
 import backIntegrationClientTypesTmpl from '../../../generators/fileTemplates/back/environment/src/integrationClients/types'
 import genIntegrationClientConstrictorsTmpl from '../../../generators/fileTemplates/back/environment/src/integrationClients/integrationClientConstrictors'
 import genIntegrationClientsTmpl from '../../../generators/fileTemplates/back/environment/src/integrationClients/IntegrationClients'
-import {addWarnings} from '../../fileHandlers'
 import {
   GenerationPathCategory,
   GenerationPathVars,
@@ -44,23 +43,20 @@ const generateBackIntegrationClients = (
 
     fileCreator.create(
       resolveBackPath(args, GenerationPathCategory.BackIntegrationClientTypes, clientVars),
-      backIntegrationClientTypesTmpl(args, client),
-      addWarnings({options: args.options})
+      backIntegrationClientTypesTmpl(args, client)
     );
   }
 
   if (!args.options.typesOnly) {
     fileCreator.create(
       resolveBackPath(args, GenerationPathCategory.BackIntegrationClientConstrictors),
-      genIntegrationClientConstrictorsTmpl(args),
-      addWarnings({options: args.options})
+      genIntegrationClientConstrictorsTmpl(args)
     );
   }
 
   fileCreator.create(
     resolveBackPath(args, GenerationPathCategory.BackIntegrationClients),
-    genIntegrationClientsTmpl(args),
-    addWarnings({options: args.options})
+    genIntegrationClientsTmpl(args)
   );
 }
 

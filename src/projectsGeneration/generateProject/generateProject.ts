@@ -34,7 +34,7 @@ const generateProject = async (
   // Pre grapgql types compose generation
   generateBack(fileCreator, {...args, options: {...args.options, typesOnly: true}});
 
-  writeFiles(getFiles());
+  writeFiles(getFiles(), opts);
   reset();
 
   await genGraphSchemesByLocalGenerator({
@@ -51,7 +51,7 @@ const generateProject = async (
 
   generateEnvironment(fileCreator, args);
 
-  writeFiles(getFiles());
+  writeFiles(getFiles(), opts);
   reset();
 }
 

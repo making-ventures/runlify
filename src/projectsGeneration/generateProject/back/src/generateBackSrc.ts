@@ -28,7 +28,6 @@ import { backInitPermissionsTmpl } from '../../../generators/fileTemplates/back/
 import { backUiPermissionsTmpl } from '../../../generators/fileTemplates/back/roles/uiPermissions'
 import { backCustomPermissionsTmpl } from '../../../generators/fileTemplates/back/roles/customPermissions'
 import { backCustomUiPermissionsTmpl } from '../../../generators/fileTemplates/back/roles/customUiPermissions'
-import { addWarnings, addGeneratedOnceNotice } from '../../fileHandlers'
 
 const generateBackSrc = (
   fileCreator: FileCreator,
@@ -38,7 +37,6 @@ const generateBackSrc = (
     fileCreator.create(
       resolveBackPath(args, GenerationPathCategory.BackConfig),
       configItemsTmpl(args),
-      addWarnings({ options: args.options }),
     )
 
     generateBackEnumsAndInits(fileCreator, args)
@@ -54,7 +52,6 @@ const generateBackSrc = (
   fileCreator.create(
     resolveBackPath(args, GenerationPathCategory.BackGraphPermissionsToGraphql),
     backPermissionToGraphqlTmpl(args),
-    addWarnings({ options: args.options }),
   )
 
   // Root
@@ -67,22 +64,18 @@ const generateBackSrc = (
   fileCreator.create(
     resolveBackPath(args, GenerationPathCategory.BackRolesInitPermissions),
     backInitPermissionsTmpl(),
-    addWarnings({ options: args.options }),
   )
   fileCreator.create(
     resolveBackPath(args, GenerationPathCategory.BackRolesUiPermissions),
     backUiPermissionsTmpl(args),
-    addWarnings({ options: args.options }),
   )
   fileCreator.createIfNotExists(
     resolveBackPath(args, GenerationPathCategory.BackRolesCustomPermissions),
     backCustomPermissionsTmpl(),
-    [addGeneratedOnceNotice],
   )
   fileCreator.createIfNotExists(
     resolveBackPath(args, GenerationPathCategory.BackRolesCustomUiPermissions),
     backCustomUiPermissionsTmpl(),
-    [addGeneratedOnceNotice],
   )
 }
 

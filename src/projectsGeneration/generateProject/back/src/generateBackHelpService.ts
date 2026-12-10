@@ -4,7 +4,6 @@ import baseResolversTmpl from '../../../generators/fileTemplates/back/graph/help
 import helpServiceTmpl from '../../../generators/fileTemplates/back/services/HelpService/HelpService'
 import baseTypeDefsTmpl from '../../../generators/fileTemplates/back/graph/help/baseTypeDefs'
 import permissionsToGraphqlTmpl from '../../../generators/fileTemplates/back/graph/help/permissionsToGraphql'
-import {addWarnings} from '../../fileHandlers'
 import {
   GenerationPathCategory,
   resolveGenerationPath,
@@ -28,27 +27,23 @@ const generateBackHelpService = (
 ) => {
   fileCreator.create(
     resolveBackPath(args, GenerationPathCategory.BackGraphHelpBaseTypeDefs),
-    baseTypeDefsTmpl(args),
-    addWarnings({options: args.options})
+    baseTypeDefsTmpl(args)
   )
 
   if (!args.options.typesOnly) {
     fileCreator.create(
       resolveBackPath(args, GenerationPathCategory.BackGraphHelpBaseResolvers),
-      baseResolversTmpl(),
-      addWarnings({options: args.options})
+      baseResolversTmpl()
     )
 
     fileCreator.create(
       resolveBackPath(args, GenerationPathCategory.BackGraphHelpPermissionsToGraphql),
-      permissionsToGraphqlTmpl(),
-      addWarnings({options: args.options})
+      permissionsToGraphqlTmpl()
     )
 
     fileCreator.create(
       resolveBackPath(args, GenerationPathCategory.BackServiceHelpService),
-      helpServiceTmpl(args),
-      addWarnings({options: args.options})
+      helpServiceTmpl(args)
     )
   }
 }

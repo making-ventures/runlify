@@ -185,6 +185,11 @@ driven by the entity instead: `index.tsx` is written only for `creatableByUser` 
 | Flag | Default | Description |
 |------|---------|-------------|
 | `skipWarningThisIsGenerated` | `false` | Suppress the `DO NOT EDIT! THIS IS GENERATED FILE` header |
+| `disableEslintInGeneratedFiles` | `false` | Put `/* eslint-disable */` at the top of every regenerated JS/TS file. Created-once files and other file types (`.prisma`, `.yaml`, …) don't get it. Independent of `skipWarningThisIsGenerated` |
+
+All file headers (`DO NOT EDIT` on regenerated files, `Generated once…` on files written only if missing,
+`eslint-disable`) are defined in one place, `src/projectsGeneration/generateProject/fileHeaders.ts`:
+which files can carry them and when each one applies.
 | `graphGeneratorCommand` | `''` | Command to run the local GraphQL schema generator (alternative to built-in) |
 
 ---

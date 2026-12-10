@@ -19,7 +19,6 @@ import { uiEntityMappingTmpl } from '../../generators/fileTemplates/ui/entityMap
 import { uiMetaPageTmpl } from '../../generators/fileTemplates/ui/MetaPage'
 import { uiResourcesPageTmpl } from '../../generators/fileTemplates/ui/ResourcesPage'
 import { uiResourcesTmpl } from '../../generators/fileTemplates/ui/resources'
-import {addWarnings, addGeneratedOnceNotice} from '../fileHandlers'
 import { uiGetMenuIconsTmpl } from '../../generators/fileTemplates/ui/getMenuIconsTmpl'
 import { uiGetAdditionalMenuIconsTmpl } from '../../generators/fileTemplates/ui/getAdditionalMenuIconsTmp'
 import { uiDescriptorTypesTmpl } from '../../generators/fileTemplates/ui/pages/EntityDescriptor/descriptorTypes'
@@ -56,8 +55,7 @@ const generateFrontSrc = (fileCreator: FileCreator, args: ProjectWideGenerationA
     if (hasDescriptorEntities) {
       fileCreator.create(
         resolveUiPath(args, GenerationPathCategory.UiEntityPagesDescriptorTypes),
-        uiDescriptorTypesTmpl(),
-        addWarnings({options: args.options})
+        uiDescriptorTypesTmpl()
       );
     }
 
@@ -67,18 +65,15 @@ const generateFrontSrc = (fileCreator: FileCreator, args: ProjectWideGenerationA
 
       fileCreator.create(
         resolveUiPath(args, GenerationPathCategory.UiResources),
-        resources,
-        addWarnings({options: args.options})
+        resources
       );
       fileCreator.create(
         resolveUiPath(args, GenerationPathCategory.UiResourcesChunk0),
-        resourcesChunk0,
-        addWarnings({options: args.options})
+        resourcesChunk0
       );
       fileCreator.create(
         resolveUiPath(args, GenerationPathCategory.UiResourcesChunk1),
-        resourcesChunk1,
-        addWarnings({options: args.options})
+        resourcesChunk1
       );
     }
 
@@ -86,23 +81,20 @@ const generateFrontSrc = (fileCreator: FileCreator, args: ProjectWideGenerationA
     if (args.options.genUiResourcesPage) {
       fileCreator.create(
         resolveUiPath(args, GenerationPathCategory.UiResourcesPage),
-        uiResourcesPageTmpl(args),
-        addWarnings({options: args.options})
+        uiResourcesPageTmpl(args)
       );
     }
 
     fileCreator.create(
       resolveUiPath(args, GenerationPathCategory.UiMetaPage),
-      uiMetaPageTmpl(),
-      addWarnings({options: args.options})
+      uiMetaPageTmpl()
     );
 
     // Entity mapping
     if (args.options.genUiEntityMapping) {
       fileCreator.create(
         resolveUiPath(args, GenerationPathCategory.UiEntityMapping),
-        uiEntityMappingTmpl(args, args.options),
-        addWarnings({options: args.options})
+        uiEntityMappingTmpl(args, args.options)
       );
     }
 
@@ -110,8 +102,7 @@ const generateFrontSrc = (fileCreator: FileCreator, args: ProjectWideGenerationA
     if (args.options.genUiMenu) {
       fileCreator.create(
         resolveUiPath(args, GenerationPathCategory.UiGetDefaultMenu),
-        uiGetDefaultMenuTmpl(args),
-        addWarnings({options: args.options})
+        uiGetDefaultMenuTmpl(args)
       );
       fileCreator.createIfNotExists(
         resolveUiPath(args, GenerationPathCategory.UiGetAdditionalMenu),
@@ -119,8 +110,7 @@ const generateFrontSrc = (fileCreator: FileCreator, args: ProjectWideGenerationA
       );
       fileCreator.create(
         resolveUiPath(args, GenerationPathCategory.UiMenuIcons),
-        uiGetMenuIconsTmpl(args),
-        addWarnings({options: args.options})
+        uiGetMenuIconsTmpl(args)
       )
       fileCreator.createIfNotExists(
         resolveUiPath(args, GenerationPathCategory.UiAdditionalMenuIcons),
@@ -132,8 +122,7 @@ const generateFrontSrc = (fileCreator: FileCreator, args: ProjectWideGenerationA
     if (args.options.genUiRoutes) {
       fileCreator.create(
         resolveUiPath(args, GenerationPathCategory.UiRoutes),
-        uiRoutesTmpl(args),
-        addWarnings({options: args.options})
+        uiRoutesTmpl(args)
       );
     }
 
@@ -146,8 +135,7 @@ const generateFrontSrc = (fileCreator: FileCreator, args: ProjectWideGenerationA
     if (args.options.genUiFunctions) {
       fileCreator.create(
         resolveUiPath(args, GenerationPathCategory.UiFunctions),
-        uiFunctionsTmpl(args.options),
-        addWarnings({options: args.options})
+        uiFunctionsTmpl(args.options)
       );
     }
 
@@ -162,29 +150,25 @@ const generateFrontSrc = (fileCreator: FileCreator, args: ProjectWideGenerationA
     // Permission fallback page
     fileCreator.createIfNotExists(
       resolveUiPath(args, GenerationPathCategory.UiPermissionPage),
-      uiPermissionPageTmpl(),
-      [addGeneratedOnceNotice]
+      uiPermissionPageTmpl()
     );
 
     // Not found fallback page (action doesn't exist for the entity, e.g. no edit/create)
     fileCreator.createIfNotExists(
       resolveUiPath(args, GenerationPathCategory.UiNotFoundPage),
-      uiNotFoundPageTmpl(),
-      [addGeneratedOnceNotice]
+      uiNotFoundPageTmpl()
     );
 
     // Permissions utils
     fileCreator.create(
       resolveUiPath(args, GenerationPathCategory.UiPermissionsUtils),
-      uiPermissionsTmpl(),
-      addWarnings({options: args.options})
+      uiPermissionsTmpl()
     );
 
     // Per-language record titles (recordRepresentation helper)
     fileCreator.create(
       resolveUiPath(args, GenerationPathCategory.UiLocalizedRepresentationUtils),
-      uiLocalizedRepresentationTmpl(),
-      addWarnings({options: args.options})
+      uiLocalizedRepresentationTmpl()
     );
   }
 }

@@ -2,7 +2,6 @@ import {FileCreator} from '../../types'
 import {uiEntityIconTmpl} from '../../../generators/fileTemplates/ui/pages/Icon'
 import {pascalSingular} from '../../../../utils/cases'
 import {EntityWideGenerationArgs} from '../../../args'
-import {addWarnings} from '../../fileHandlers'
 import {
   GenerationPathCategory,
   resolveGenerationPath,
@@ -36,8 +35,7 @@ const generateFrontSrcEntityIcon = (
 
   fileCreator.create(
     filePath,
-    uiEntityIconTmpl(args),
-    addWarnings({options: args.options})
+    uiEntityIconTmpl(args)
   )
 }
 

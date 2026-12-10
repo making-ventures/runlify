@@ -1,7 +1,6 @@
 import {ProjectWideGenerationArgs} from '../args'
 import { FileCreator } from './types';
 import {genClickHouseJobsTmpl} from '../generators/fileTemplates/back/clickhouse/jobs';
-import {addWarnings} from './fileHandlers';
 import {entityUsesClickHouseBootstrap} from '../builders/storage';
 import {
   GenerationPathCategory,
@@ -19,7 +18,6 @@ export const generateBackClickHouseBootstrap = (fileCreator: FileCreator, args: 
       pathsConfig: args.system.generationPaths,
       vars: {},
     }),
-    genClickHouseJobsTmpl(entities, args.options),
-    addWarnings({options: args.options})
+    genClickHouseJobsTmpl(entities, args.options)
   )
 }
